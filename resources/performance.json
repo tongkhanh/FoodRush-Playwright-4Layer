@@ -1,0 +1,6 @@
+{
+  "concurrency": 4,
+  "samples": 24,
+  "p95Ms": 1000,
+  "maxErrors": 0
+}

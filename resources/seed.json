@@ -1,0 +1,21 @@
+{
+  "roles": {
+    "customer": "customer@foodweb.com",
+    "merchant": "merchant@foodweb.com",
+    "admin": "admin@foodweb.com"
+  },
+  "localSeedPassword": "12345678",
+  "account": "playwright-customer@example.test",
+  "pizza": {
+    "item_id": 1,
+    "restaurant_id": 1,
+    "name": "Margherita Classic",
+    "price": 12.99,
+    "qty": 1
+  },
+  "png": {
+    "name": "test.png",
+    "mimeType": "image/png",
+    "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jG6sAAAAASUVORK5CYII="
+  }
+}

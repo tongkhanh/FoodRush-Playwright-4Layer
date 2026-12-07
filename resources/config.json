@@ -1,0 +1,16 @@
+{
+  "local": {
+    "source": "D:/xampp/htdocs/foodrush",
+    "xampp": "D:/xampp",
+    "channel": "msedge",
+    "timeout": 45000
+  },
+  "staging": {
+    "baseUrlVariable": "FOODRUSH_STAGING_URL",
+    "mutationSuite": false
+  },
+  "production": {
+    "baseUrlVariable": "FOODRUSH_PRODUCTION_URL",
+    "mutationSuite": false
+  }
+}

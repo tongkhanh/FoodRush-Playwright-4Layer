@@ -1,0 +1,66 @@
+[
+  {
+    "id": "percent",
+    "type": "percent",
+    "discount": 10,
+    "min": 0,
+    "subtotal": 2599,
+    "result": {
+      "success": true,
+      "discount": 259
+    }
+  },
+  {
+    "id": "fixed",
+    "type": "fixed",
+    "discount": 2,
+    "min": 0,
+    "subtotal": 1200,
+    "result": {
+      "success": true,
+      "discount": 200
+    }
+  },
+  {
+    "id": "capped",
+    "type": "fixed",
+    "discount": 20,
+    "min": 0,
+    "subtotal": 1200,
+    "result": {
+      "success": true,
+      "discount": 1200
+    }
+  },
+  {
+    "id": "expired",
+    "type": "fixed",
+    "discount": 2,
+    "min": 0,
+    "subtotal": 1200,
+    "expiry": "2000-01-01",
+    "error": "expired"
+  },
+  {
+    "id": "minimum",
+    "type": "percent",
+    "discount": 10,
+    "min": 20,
+    "subtotal": 1200,
+    "error": "Minimum order"
+  },
+  {
+    "id": "disabled",
+    "type": "fixed",
+    "discount": 2,
+    "min": 0,
+    "subtotal": 1200,
+    "disabled": true,
+    "error": "no longer active"
+  },
+  {
+    "id": "unknown",
+    "subtotal": 1200,
+    "error": "not found"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "access": [
+    "tests/auth",
+    "tests/catalog"
+  ],
+  "customer": [
+    "tests/customer"
+  ],
+  "operations": [
+    "tests/admin",
+    "tests/merchant"
+  ]
+}

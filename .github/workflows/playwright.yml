@@ -1,0 +1,96 @@
+name: FoodRush Playwright
+on:
+  workflow_dispatch:
+  pull_request:
+  schedule:
+    - cron: '0 19 * * 1-5'
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, Windows, foodrush-xampp]
+    timeout-minutes: 15
+    env:
+      FOODRUSH_SOURCE: ${{ vars.FOODRUSH_SOURCE }}
+      FOODRUSH_XAMPP: ${{ vars.FOODRUSH_XAMPP }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run test:smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: foodrush-pr-smoke
+          path: |
+            playwright-report/
+            reports/junit.xml
+            test-results/
+  e2e:
+    if: github.event_name != 'pull_request'
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [access, customer, operations]
+    runs-on: [self-hosted, Windows, foodrush-xampp]
+    timeout-minutes: 15
+    env:
+      FOODRUSH_SOURCE: ${{ vars.FOODRUSH_SOURCE }}
+      FOODRUSH_XAMPP: ${{ vars.FOODRUSH_XAMPP }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run test:parallel -- ${{ matrix.suite }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: foodrush-${{ matrix.suite }}
+          path: reports/parallel/
+  report:
+    needs: e2e
+    if: always() && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: foodrush-*
+          path: artifacts
+      - shell: bash
+        run: |
+          mkdir -p artifacts blobs playwright-report
+          find artifacts -path '*/blobs/*.zip' -exec cp {} blobs/ \;
+          merge_status=0
+          if compgen -G 'blobs/*.zip' > /dev/null; then
+            npx playwright merge-reports --reporter=html blobs || merge_status=$?
+          fi
+          for suite in access customer operations; do
+            if [[ ! -f "blobs/$suite.zip" ]]; then
+              echo "Missing report: $suite" | tee -a "$GITHUB_STEP_SUMMARY" playwright-report/INCOMPLETE.txt
+              merge_status=1
+            fi
+          done
+          exit "$merge_status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: foodrush-merged-report
+          path: playwright-report/

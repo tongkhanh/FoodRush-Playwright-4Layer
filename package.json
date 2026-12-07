@@ -1,0 +1,21 @@
+{
+  "name": "foodrush-playwright",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "powershell -NoProfile -ExecutionPolicy Bypass -File infra/run.ps1",
+    "report": "playwright show-report",
+    "test:parallel": "node infra/suites.cjs",
+    "test:smoke": "npm run test -- tests/auth/login.spec.js tests/catalog/restaurants.spec.js tests/customer/checkout.spec.js tests/admin/dashboard.spec.js",
+    "test:list": "playwright test --list",
+    "check": "node infra/check-architecture.cjs",
+    "test:browsers": "node infra/browser-smoke.cjs browsers",
+    "test:performance": "node infra/browser-smoke.cjs performance",
+    "test:isolation": "node infra/isolation.cjs",
+    "test:demo": "node infra/demo.cjs",
+    "test:demo:all": "node infra/demo.cjs --all"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}
